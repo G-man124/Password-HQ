@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>Password HQ</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span> Password HQ</div>
+      <button id="themeButton" type="button">☀️ Light mode</button>
+    </header>
+
+    <h1>Make your next password a good one.</h1>
+    <p class="intro">Check a password’s basics, generate a random one, or build a memorable passphrase. The tools run locally in this browser.</p>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="checkTitle">
+        <div class="card-heading">
+          <div>
+            <h2 id="checkTitle">Strength check</h2>
+            <p class="sub">A quick local estimate—not a security audit.</p>
+          </div>
+          <span aria-hidden="true">🔎</span>
+        </div>
+
+        <label class="label" for="password">Try a password</label>
+        <div class="input-row">
+          <input id="password" type="password" autocomplete="new-password" placeholder="Type here…">
+          <button id="revealButton" type="button" aria-label="Show or hide password">Show</button>
+        </div>
+
+        <div class="meter-track" role="progressbar" aria-label="Estimated password strength"
+             aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+
+        <div class="meter-label">
+          <span id="strength">Waiting for input</span>
+          <span id="lengthLabel">0 characters</span>
+        </div>
+
+        <p id="feedback" aria-live="polite">Longer, unique passwords are generally harder to guess.</p>
+
+        <ul class="checklist" aria-label="Password checklist">
+          <li id="ruleLength">At least 12 characters</li>
+          <li id="ruleLong">At least 16 characters</li>
+          <li id="ruleTypes">Multiple character types</li>
+          <li id="ruleRepeat">No long repeated runs</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="randomTitle">
+        <div class="card-heading">
+          <div>
+            <h2 id="randomTitle">Random password</h2>
+            <p class="sub">Made with your browser’s secure random source.</p>
+          </div>
+          <span aria-hidden="true">🎲</span>
+        </div>
+
+        <label class="label" for="length">Length: <span id="lengthValue">20</span></label>
+        <input id="length" type="range" min="12" max="64" value="20">
+
+        <div class="actions" aria-label="Quick length presets">
+          <button type="button" data-length="16">16 chars</button>
+          <button type="button" data-length="20">20 chars</button>
+          <button type="button" data-length="32">32 chars</button>
+        </div>
+
+        <div class="options">
+          <label class="check"><input id="useUpper" type="checkbox" checked> Uppercase</label>
+          <label class="check"><input id="useDigits" type="checkbox" checked> Numbers</label>
+          <label class="check"><input id="useSymbols" type="checkbox" checked> Symbols</label>
+          <label class="check"><input id="skipAmbiguous" type="checkbox"> Skip confusing characters</label>
+        </div>
+
+        <div class="output" id="generated" aria-live="polite">Click generate to make one.</div>
+        <div class="actions">
+          <button class="primary" id="generateButton" type="button">Generate password</button>
+          <button id="copyButton" type="button">Copy</button>
+        </div>
+      </section>
+
+      <section class="card wide" aria-labelledby="phraseTitle">
+        <h2 id="phraseTitle">Memorable passphrase</h2>
+        <p class="sub">Choose the word count, separator, and capitalization.</p>
+
+        <div class="input-row">
+          <div style="flex:1">
+            <label class="label" for="wordCount">Words (4–8)</label>
+            <input id="wordCount" type="number" min="4" max="8" value="6">
+          </div>
+          <div style="flex:1">
+            <label class="label" for="separator">Separator</label>
+            <select id="separator">
+              <option value="-">Hyphen</option>
+              <option value=".">Period</option>
+              <option value="_">Underscore</option>
+              <option value=" ">Space</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="options">
+          <label class="check"><input id="titleCase" type="checkbox"> Capitalize each word</label>
+        </div>
+
+        <div class="output" id="phraseOutput" aria-live="polite">Your passphrase will appear here.</div>
+        <div class="actions">
+          <button class="primary" id="phraseButton" type="button">Make passphrase</button>
+          <button id="copyPhraseButton" type="button">Copy passphrase</button>
+        </div>
+      </section>
+
+      <section class="risk-panel wide" aria-labelledby="riskTitle">
+        <h2 id="riskTitle">Common password risks</h2>
+        <p class="sub">Patterns to avoid—without publishing a guessable password list.</p>
+
+        <div class="risk-grid">
+          <article class="risk-item">
+            <span class="emoji" aria-hidden="true">🔁</span>
+            <h3>Reusing passwords</h3>
+            <p>Reusing one password can put multiple accounts at risk if it’s exposed.</p>
+          </article>
+
+          <article class="risk-item">
+            <span class="emoji" aria-hidden="true">⌨️</span>
+            <h3>Predictable patterns</h3>
+            <p>Familiar sequences and simple patterns are easier to guess than unique choices.</p>
+          </article>
+
+          <article class="risk-item">
+            <span class="emoji" aria-hidden="true">👤</span>
+            <h3>Personal details</h3>
+            <p>Details about you may be easy for someone to find or infer.</p>
+          </article>
+
+          <article class="risk-item">
+            <span class="emoji" aria-hidden="true">📏</span>
+            <h3>Too short</h3>
+            <p>Long, unique passwords or passphrases give you more room to make guessing difficult.</p>
+          </article>
+        </div>
+
+        <p class="risk-note">Tip: a password manager can generate and keep a different password for every account.</p>
+      </section>
+    </div>
+
+    <p class="notice">This checker uses simple browser-side heuristics. It doesn’t query breach databases or guarantee that a password is safe. This page doesn’t store or transmit the password you type.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="src/app.js">
+  </script>
+</body>
+</html>
